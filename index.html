@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SE Lab PDF Access</title>
+    <style>
+         :root {
+            color-scheme: dark;
+            --bg: #0d1117;
+            --panel: rgba(17, 24, 39, 0.88);
+            --panel-border: rgba(255, 255, 255, 0.08);
+            --text: #e5e7eb;
+            --muted: #94a3b8;
+            --accent: #22c55e;
+            --accent-hover: #16a34a;
+            --danger: #fb7185;
+            --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top, rgba(34, 197, 94, 0.18), transparent 34%), radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.14), transparent 28%), linear-gradient(135deg, #050816, #0b1220 52%, #0f172a);
+            padding: 24px;
+        }
+        
+        .card {
+            width: min(100%, 460px);
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+            padding: 32px;
+            backdrop-filter: blur(14px);
+        }
+        
+        h1 {
+            margin: 0 0 10px;
+            font-size: 2rem;
+            line-height: 1.1;
+        }
+        
+        p {
+            margin: 0 0 20px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        
+        label {
+            display: block;
+            margin: 0 0 8px;
+            font-weight: 700;
+        }
+        
+        input {
+            width: 100%;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.92);
+            color: var(--text);
+            padding: 14px 16px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        input:focus {
+            border-color: rgba(34, 197, 94, 0.7);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+        }
+        
+        .row {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+        
+        button,
+        .link-button {
+            appearance: none;
+            border: 0;
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        button:hover,
+        .link-button:hover {
+            transform: translateY(-1px);
+        }
+        
+        .primary {
+            background: var(--accent);
+            color: #08120b;
+        }
+        
+        .primary:hover {
+            background: var(--accent-hover);
+        }
+        
+        .secondary {
+            background: rgba(148, 163, 184, 0.12);
+            color: var(--text);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .message {
+            min-height: 24px;
+            margin-top: 14px;
+            font-size: 0.95rem;
+        }
+        
+        .error {
+            color: var(--danger);
+        }
+        
+        .success {
+            color: #4ade80;
+        }
+        
+        .actions {
+            margin-top: 18px;
+            display: grid;
+            gap: 12px;
+        }
+        
+        .hint {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card" aria-live="polite">
+        <h1>PDF Access</h1>
+        <p>Enter the password to unlock the button that opens the PDF.</p>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Enter password" />
+
+        <div class="row">
+            <button class="primary" id="unlockBtn" type="button">Unlock PDF</button>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div id="actions" class="actions hidden">
+            <a class="link-button primary" href="sample.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+        </div>
+
+        <div class="hint">PDF path: <span>sample.pdf</span></div>
+    </main>
+
+    <script>
+        const passwordInput = document.getElementById('password');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const message = document.getElementById('message');
+        const actions = document.getElementById('actions');
+        const correctPassword = '#coder';
+
+        function unlockPdf() {
+            if (passwordInput.value === correctPassword) {
+                message.textContent = 'Password accepted. You can open the PDF now.';
+                message.className = 'message success';
+                actions.classList.remove('hidden');
+            } else {
+                message.textContent = 'Incorrect password. Try again.';
+                message.className = 'message error';
+                actions.classList.add('hidden');
+            }
+        }
+
+        unlockBtn.addEventListener('click', unlockPdf);
+        passwordInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                unlockPdf();
+            }
+        });
+    </script>
+</body>
+
+</html>
